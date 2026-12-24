@@ -1,7 +1,7 @@
 // 公開版の、電波がなくても開けるようにする仕組み。通信できれば新しい版を出し、できないときと4秒待っても届かないときは、前に開いた版を出す
 //   同じ住所（github.io）に置いたほかのアプリの控えには触れない
 'use strict';
-const HEAD = 'ce-skill-tree-', NAME = HEAD + 'ver00.03-54d1f8b5', TOP = new URL(self.registration.scope);
+const HEAD = 'ce-skill-tree-', NAME = HEAD + 'ver00.03-2ddf3a1e', TOP = new URL(self.registration.scope);
 const FILES = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => e.waitUntil(
