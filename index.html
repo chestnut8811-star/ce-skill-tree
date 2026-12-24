@@ -10,7 +10,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="資格ツリー">
+<meta name="apple-mobile-web-app-title" content="ライセンス">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -2637,9 +2637,10 @@ return {get BRANCHES(){return BRANCHES},get TIERS(){return TIERS}};})();
 // src/data/version.js
 const m11=(()=>{
 // 版の番号はここだけで管理する。画面・配布ファイル名・お知らせはここから作る
-const VERSION = 'ver00.03';
+const VERSION = 'ver00.04';
 const DATA_DATE = '2026-12-24';   // 資格の条件と行事を公式資料で確かめた日
 const HISTORY = [
+  { v: 'ver00.04', d: '2026-12-25', t: 'スマホのホーム画面で、アイコンの下に出る名前を「資格ツリー」から「ライセンス」に変更。資格の条件・点数・学会の内容は変わっていない。' },
   { v: 'ver00.03', d: '2026-12-25', t: 'スマホで開ける公開版を用意し、ホーム画面とブラウザのタブのアイコンを作り直した。iPhone・iPad のブラウザで開いたときに、ホーム画面に追加する案内を出す。ホーム画面のアイコンから開いたときの書き出しは、共有の画面から保存する形にした。資格の条件・点数・学会の内容は変わっていない。' },
   { v: 'ver00.02', d: '2026-12-24', t: '中心の「臨床工学技士 免許」の絵を、ローラーポンプから歯車と十字の紋章に変更。枝の見た目も、管から線に変更。資格の条件・点数・学会の内容は変わっていない。' },
   { v: 'ver00.01', d: '2026-12-24', t: '試作版。39資格のスキルツリー、更新期限と点数の計算、点が取れる学会・セミナーの一覧（例年の時期）、参加記録、データの書き出しと読み込み。' },
