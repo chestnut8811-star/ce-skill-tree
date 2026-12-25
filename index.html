@@ -225,7 +225,8 @@ main{flex:1;min-height:0;display:flex;position:relative;overflow:hidden}
 .kv small{display:block;color:var(--sub);font-size:12px}
 .fields{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 4px}
 .fl{display:flex;flex-direction:column;gap:3px;font-size:12.5px;min-width:0}
-.fields .fl{flex:1 1 170px}
+.fields .fl{flex:1 1 170px}.fields .fl.full{flex-basis:100%}
+.fl>.ymd{display:flex;flex-wrap:wrap;gap:6px;max-width:300px;color:var(--text)}.ymd select{flex:1 1 0;min-width:4.9em;padding:0 4px 0 8px}.ymd select:first-child{flex-grow:1.35;min-width:6.6em}
 .fl>span{color:var(--sub)}
 .fl small{color:var(--sub);font-size:12px;line-height:1.45}
 input[type=date],input[type=text],input[type=search],input[type=number],select{height:38px;border:1px solid #86A6A0;border-radius:5px;background:#fff;padding:0 9px;font-size:14px;width:100%;min-width:0}
@@ -363,7 +364,7 @@ div.ask{margin-top:10px;padding:10px 12px;background:#FFF3D3;border:1px solid #E
 .picks li:not(.on) .badge .face{background:radial-gradient(circle at 34% 26%,#A7C0BD,#5F8380 58%,#33524F)}
 .picks li:not(.on) .badge .rim{background:linear-gradient(145deg,#F2F6F5,#B4C4C2 40%,#6D8380 74%,#A9BBB8)}
 .picks li:not(.on) .em{filter:saturate(.35) brightness(1.12)}
-.pf{padding:6px 0 4px 64px}.pf .dl1{margin:5px 0 2px;font-size:13px;font-weight:700}.pf .dl1 small{display:block;font-weight:400;color:var(--sub)}.pf .dl1.bad{color:var(--bad)}.pf .btn{margin:3px 0 2px}.pf label{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:12.5px;color:var(--sub)}.pf input,.pf select{width:170px}.pf span{white-space:nowrap}
+.pf{padding:6px 0 4px 64px}.pf .dl1{margin:5px 0 2px;font-size:13px;font-weight:700}.pf .dl1 small{display:block;font-weight:400;color:var(--sub)}.pf .dl1.bad{color:var(--bad)}.pf .btn{margin:3px 0 2px}.pf .fl>select{width:240px;max-width:100%}.pf span{white-space:nowrap}
 .lic{max-width:300px}.lic .fl{flex:1 1 110px}
 
 #toast{position:fixed;left:50%;bottom:44px;transform:translate(-50%,20px);opacity:0;pointer-events:none;display:flex;gap:14px;align-items:center;max-width:min(560px,calc(100vw - 24px));padding:10px 16px;border-radius:8px;background:#0E2B29;color:#fff;border:1px solid var(--brass);box-shadow:0 8px 26px rgba(3,20,18,.5);z-index:20;font-size:13.5px;transition:opacity .18s,transform .18s}
@@ -395,7 +396,7 @@ div.ask{margin-top:10px;padding:10px 12px;background:#FFF3D3;border:1px solid #E
   input[type=date],input[type=text],input[type=search],input[type=number],select{font-size:16px;height:42px}
   .step{height:42px}
   .ev{grid-template-columns:66px 1fr}.ev .btn{grid-column:2;justify-self:start}
-  .pf{padding-left:28px}.pf label{flex-wrap:wrap}
+  .pf{padding-left:28px}
   #toast{bottom:90px;width:calc(100vw - 24px);justify-content:space-between}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}}
@@ -749,7 +750,7 @@ const CERTS_A = [
       flow: ['試験：種類ごとに日が決まっている（2027年は、CEPSが6/2、CCDSが8/4、遠隔モニタリングが11/10）'], fee: '公式ページで確認',
     },
     ren: {
-      term: { t: 'manual' }, hint: '認定証かIBHREのマイページの期限を入れてください',
+      term: { t: 'manual' }, hint: '認定証かIBHREのマイページで確かめた期限を選んでください',
       win: { apply: null, count: ['from', 'until'] },
       cond: [
         ck('c3', '継続評価（IBHRE-C3）：2年の間に、1資格につき12回のオンライン評価（各5問中4問以上）'),
@@ -1060,7 +1061,7 @@ const CERTS_B = [
       flow: ['協会に入会 → 会員ページで申請料を払ってeラーニングを視聴（いつでも）', '実務経験証明書・eラーニング受講届出書・対応資格の認定証の写しを郵送', '認定日：6月・9月・12月・3月の末日（数日前までに書類が届いたもの）'], fee: '認定申請料10,000円、eラーニング視聴手数料10,000円',
     },
     ren: {
-      term: { t: 'manual', y: 5 }, hint: '認定証の期限。更新の期限は年度末の3月31日',
+      term: { t: 'manual', y: 5, md: '03-31' }, hint: '認定証の期限。更新の期限は年度末の3月31日',
       win: { apply: [[-1, 9, 1], [0, 3, 31]], fix: true, count: ['from', 'until'], known: { 2027: ['2026-09-01', '2027-03-31'] } },
       cond: [
         pt(5, '9学会などの年次学術集会で5単位以上（基盤とする学会は1回2単位、関連学会は1単位）'),
@@ -1309,7 +1310,7 @@ const CERTS_C = [
       flow: ['認定セミナー：9月〜11月のeラーニング・26,400円', '検定試験：1月ごろのオンライン・12,000円（第19回は2027/1/10）'], fee: 'セミナー26,400円、検定12,000円、認定料11,000円（学会の正会員・企業会員の社員は不要）',
     },
     ren: {
-      term: { t: 'me', y: 5, m: 9, d: 30, free: true, first: { y: 5, mo: 6 }, ext: { from: '2015-04-01', to: '2020-04-01', y: 1, l: 'コロナの特例で、2020年4月に有効だった認定の期間は1年延びています。' } }, fl: '認定証の認定日', hint: '新規は4月1日で5年6か月、更新後は10月1日で5年。どちらも9月30日に終わる',
+      term: { t: 'me', y: 5, m: 9, d: 30, free: true, first: { y: 5, mo: 6 }, ext: { from: '2015-04-01', to: '2020-04-01', y: 1, l: 'コロナの特例で、2020年4月に有効だった認定の期間は1年延びています。' } }, starts: [['10-01', '更新'], ['04-01', '新規']], hint: '新規は4月1日から5年6か月、更新後は10月1日から5年。どちらも9月30日に終わる',
       win: { apply: [[0, 6, 1], [0, 7, 31]], count: ['from', 'until'], known: { 2027: ['2027-06-01', '2027-07-31'] }, cntNote: '申請書を出したあとの分は、今回にも次回にも使えない' },
       cond: [pt(60, '合計60ポイント以上（3回更新した人＝Ex-MDICは、次の更新からポイント不要）', { upto: 3 })],
       fee: '11,000円（学会の正会員・企業会員の社員は免除）', how: '期限の年の6月〜7月に書類を提出する。更新の書類は5月ごろに学会から届く。',
@@ -1368,7 +1369,7 @@ const CERTS_C = [
     exp: { y: null, l: '年数の条件なし（受検資格は問われない）' },
     get: { cond: [inf('受検資格は問われない。3科目（医学・医療系／情報処理技術系／医療情報システム系）。')], flow: ['申込：4月〜6月中旬（2026年度は4/1〜6/18の正午、検定料は6/19まで）', '試験：8月ごろ（2026年度は8/23・第24回）'], fee: '15,000円（科目合格者は13,000円）' },
     ren: {
-      term: { t: 'me', y: 5, m: 3, d: 31, free: true }, hint: '合格した日（更新後は前回の期限の翌日）',
+      term: { t: 'me', y: 5, m: 3, d: 31, free: true }, starts: [['11-01', '合格'], ['04-01', '更新']], hint: '合格した年は11月1日、更新後は4月1日に始まる。期限は、5年たったあとの最初の3月31日',
       win: { apply: [[-1, 11, 1], [0, 3, 31]], fix: true, count: ['from', 'until'] },
       cond: [
         pt(50, '合計50ポイント以上'),
@@ -1389,7 +1390,7 @@ const CERTS_C = [
       kai: { l: '学会の会員（1年）', a: 2 },
     },
     notes: ['論文20／5、総説15／1、資料10／1。講師は5年で25ポイントまで。', '同じ時間帯の行事は1つだけ数えられる。'],
-    src: [{ t: '資格更新の手続き', u: 'https://www.hcit.or.jp/license_renewal/flow/' }, { t: '更新の規程（PDF）', u: 'https://www.hcit.or.jp/wp-content/uploads/2025/09/Rule.pdf' }, { t: '対象の学会・研究会', u: 'https://www.hcit.or.jp/seminars/conferences_and_workshops/' }],
+    src: [{ t: '資格更新の手続き', u: 'https://www.hcit.or.jp/license_renewal/flow/' }, { t: '更新の規程（PDF）', u: 'https://www.hcit.or.jp/wp-content/uploads/2025/09/Rule.pdf' }, { t: '試験の概要（認定の始まり）', u: 'https://www.hcit.or.jp/standard/overview/' }, { t: '対象の学会・研究会', u: 'https://www.hcit.or.jp/seminars/conferences_and_workshops/' }],
   },
   nintei({ id: 'msb', dom: '安全', name: '認定医療安全臨床工学技士', short: ['認定', '医療安全'], branch: 'safe', col: 17, extra: '高度医療安全推進者は10単位。' }),
   {
@@ -2132,6 +2133,9 @@ function startOf(cert, from) {
   return days(prev, from) <= (free ? 60 : 120) ? prev : free ? from : all.find((s) => s > from);
 }
 
+// 年を選べば始まりの日が決まる資格の、始まりの月日（年の後ろのほうから）。[月日, 区別]。区別は、始まりが年に2回ある資格だけに付ける。年だけでは決まらない資格は null
+const startsIn = (r) => r.starts || (r.term.t === 'fy' && !r.input ? [['09-01', '新規'], ['04-01', '更新']] : r.term.t === 'me' && !r.term.free ? [[startsOf(r)[0], '']] : null);
+
 // ───── 更新の区分（vars）。once=制度が変わる前（ask.before より前）に始まった期間だけのもの。ほかの区分は、そのあとに始まった期間だけ
 const varsFor = (r, from) => (!r.vars ? [] : !r.ask || !from ? r.vars : r.vars.filter((v) => !!v.once === from < r.ask.before));
 // 当てはまる区分。候補が2つ以上あって選ばれていなければ null（選ぶまで、期限も条件も決められない）
@@ -2519,7 +2523,7 @@ function agenda(state, today) {
   }
   return out.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
 }
-return {get ymd(){return ymd},get parts(){return parts},get addDays(){return addDays},get addMonths(){return addMonths},get addYears(){return addYears},get days(){return days},get fyOf(){return fyOf},get isDate(){return isDate},get DATE_MIN(){return DATE_MIN},get DATE_MAX(){return DATE_MAX},get okDate(){return okDate},get isYear(){return isYear},get startOf(){return startOf},get varsFor(){return varsFor},get varOf(){return varOf},get termOf(){return termOf},get windowOf(){return windowOf},get statusOf(){return statusOf},get getWindow(){return getWindow},get lastEarnDay(){return lastEarnDay},get renewed(){return renewed},get canRenew(){return canRenew},get catchUp(){return catchUp},get inDom(){return inDom},get pointsOf(){return pointsOf},get norm(){return norm},get tally(){return tally},get renewConds(){return renewConds},get bonusOf(){return bonusOf},get judge(){return judge},get ownedSet(){return ownedSet},get summary(){return summary},get levelOf(){return levelOf},get eventPoints(){return eventPoints},get toRecord(){return toRecord},get monthsOf(){return monthsOf},get whenText(){return whenText},get nextMonth(){return nextMonth},get endOf(){return endOf},get timing(){return timing},get isOver(){return isOver},get willPlan(){return willPlan},get agenda(){return agenda}};})();
+return {get ymd(){return ymd},get parts(){return parts},get addDays(){return addDays},get addMonths(){return addMonths},get addYears(){return addYears},get days(){return days},get fyOf(){return fyOf},get isDate(){return isDate},get DATE_MIN(){return DATE_MIN},get DATE_MAX(){return DATE_MAX},get okDate(){return okDate},get isYear(){return isYear},get startOf(){return startOf},get startsIn(){return startsIn},get varsFor(){return varsFor},get varOf(){return varOf},get termOf(){return termOf},get windowOf(){return windowOf},get statusOf(){return statusOf},get getWindow(){return getWindow},get lastEarnDay(){return lastEarnDay},get renewed(){return renewed},get canRenew(){return canRenew},get catchUp(){return catchUp},get inDom(){return inDom},get pointsOf(){return pointsOf},get norm(){return norm},get tally(){return tally},get renewConds(){return renewConds},get bonusOf(){return bonusOf},get judge(){return judge},get ownedSet(){return ownedSet},get summary(){return summary},get levelOf(){return levelOf},get eventPoints(){return eventPoints},get toRecord(){return toRecord},get monthsOf(){return monthsOf},get whenText(){return whenText},get nextMonth(){return nextMonth},get endOf(){return endOf},get timing(){return timing},get isOver(){return isOver},get willPlan(){return willPlan},get agenda(){return agenda}};})();
 // src/js/store.js
 const m1=(()=>{const { CERT, CERTS }=m2;const { AREAS }=m8;const { okDate, isYear, summary }=m9;
 // 入力内容の保存（この端末のブラウザの中だけ）。ほかのページと同じ保存場所を使うことがあるため、全消去の命令は使わない
@@ -2637,9 +2641,10 @@ return {get BRANCHES(){return BRANCHES},get TIERS(){return TIERS}};})();
 // src/data/version.js
 const m11=(()=>{
 // 版の番号はここだけで管理する。画面・配布ファイル名・お知らせはここから作る
-const VERSION = 'ver00.04';
+const VERSION = 'ver00.05';
 const DATA_DATE = '2026-12-24';   // 資格の条件と行事を公式資料で確かめた日
 const HISTORY = [
+  { v: 'ver00.05', d: '2026-12-25', t: '取得・更新の年と有効期限を、どの資格も選択肢から選ぶ形にそろえた（体外循環技術認定士・人工心臓管理技術認定士と同じ形）。前の版で入れた日付は、そのまま使える。資格の条件・点数・学会の内容は変わっていない。' },
   { v: 'ver00.04', d: '2026-12-25', t: 'スマホのホーム画面で、アイコンの下に出る名前を「資格ツリー」から「ライセンス」に変更。資格の条件・点数・学会の内容は変わっていない。' },
   { v: 'ver00.03', d: '2026-12-25', t: 'スマホで開ける公開版を用意し、ホーム画面とブラウザのタブのアイコンを作り直した。iPhone・iPad のブラウザで開いたときに、ホーム画面に追加する案内を出す。ホーム画面のアイコンから開いたときの書き出しは、共有の画面から保存する形にした。資格の条件・点数・学会の内容は変わっていない。' },
   { v: 'ver00.02', d: '2026-12-24', t: '中心の「臨床工学技士 免許」の絵を、ローラーポンプから歯車と十字の紋章に変更。枝の見た目も、管から線に変更。資格の条件・点数・学会の内容は変わっていない。' },
@@ -2739,6 +2744,8 @@ function ring(pct, plan, dashed) {
 }
 const branchOf = (cert) => BR[cert.branch];
 
+// 期限を出すために選んでもらうものの呼び方。画面の文はここを読む（更新のない資格でも呼ばれる）
+const pickOf = (c) => { const r = c.ren || {}; return { manual: '有効期限', plus: '取得か更新の日付' }[r.term && r.term.t] || (r.input === 'fy' ? '認定が始まった年度' : '取得か更新の年'); };
 // 状態を短い札にする。{c:見た目, t:文字}
 function tagOf(s) {
   const st = s.st;
@@ -2748,7 +2755,7 @@ function tagOf(s) {
     case 'soon': return st.toOpen > 0 ? { c: 'soon', t: `${md(st.open)}〜受付` } : { c: 'soon', t: `あと${st.days}日` };
     case 'closed': return { c: 'closed', t: '受付終了' };
     case 'expired': return { c: 'expired', t: '期限切れ' };
-    case 'nodate': return { c: 'nodate', t: st.need ? `${CERT[st.need].short[0]}も登録` : st.ask ? '区分を選ぶ' : s.cert.ren.term.t === 'manual' ? '期限を入力' : '日付を入力' };
+    case 'nodate': return { c: 'nodate', t: st.need ? `${CERT[st.need].short[0]}も登録` : st.ask ? '区分を選ぶ' : { manual: '期限を選ぶ', plus: '日付を選ぶ' }[s.cert.ren.term.t] || '年を選ぶ' };
     case 'ok': return { c: 'ok', t: ym(st.term.until || st.close) };
     case 'forever': return { c: 'ok', t: '更新なし' };
     case 'link': return { c: 'ok', t: s.cert.ren.link ? '同時更新' : '更新不要' };
@@ -2759,7 +2766,7 @@ function tagOf(s) {
 }
 function viewText(s) {
   const st = s.st;
-  const full = { open: `更新の受付中。締切まであと${st.days}日`, soon: st.toOpen > 0 ? `${md(st.open)}から更新の受付` : `締切まであと${st.days}日`, closed: '更新の受付は終了', expired: '期限切れ', nodate: st.need ? `${CERT[st.need].name}も登録すると、期限が分かる` : st.ask ? '更新の区分が未選択' : '認定日が未入力', ok: st.term ? `期限は${(st.term.until || st.close).slice(0, 7).replace('-', '年').replace('年0', '年')}月` : '', forever: '更新の手続きはない', link: st.to ? (s.cert.ren.link ? `${CERT[st.to].name}と同時に更新` : `${CERT[st.to].name}があるので更新は不要`) : '', implied: '専門の取得に含まれる', target: `目標。条件は${Math.round((s.pct || 0) * 100)}%そろっている` }[s.view];
+  const full = { open: `更新の受付中。締切まであと${st.days}日`, soon: st.toOpen > 0 ? `${md(st.open)}から更新の受付` : `締切まであと${st.days}日`, closed: '更新の受付は終了', expired: '期限切れ', nodate: st.need ? `${CERT[st.need].name}も登録すると、期限が分かる` : st.ask ? '更新の区分が未選択' : `${pickOf(s.cert)}が未選択`, ok: st.term ? `期限は${(st.term.until || st.close).slice(0, 7).replace('-', '年').replace('年0', '年')}月` : '', forever: '更新の手続きはない', link: st.to ? (s.cert.ren.link ? `${CERT[st.to].name}と同時に更新` : `${CERT[st.to].name}があるので更新は不要`) : '', implied: '専門の取得に含まれる', target: `目標。条件は${Math.round((s.pct || 0) * 100)}%そろっている` }[s.view];
   if (full) return (s.owned ? '取得済み。' : '') + full;
   if (s.view === 'ready') return '持っていない。免許からの年数と前提の資格は満たしている';
   if (s.view === 'locked') return '持っていない。' + [s.gate.lvOk ? '' : `経験${s.gate.needLv}年以上が目安`, s.gate.preOk ? '' : `${s.gate.pre.map((x) => CERT[x].name).join('か')}が必要`].filter(Boolean).join('、');
@@ -2915,7 +2922,7 @@ function arrows(e) {
     .map((q) => ({ q, d: k[0] ? Math.abs(q.col - c.col) + Math.abs(q.tier - c.tier) * 1.5 : Math.abs(q.tier - c.tier) + Math.abs(q.col - c.col) * 1.5 })).sort((a, b) => a.d - b.d)[0];
   if (cand) { reveal(cand.q.id); focusNode(cand.q.id); }
 }
-return {get badge(){return badge},get branchOf(){return branchOf},get tagOf(){return tagOf},get viewText(){return viewText},get mount(){return mount},get layout(){return layout},get update(){return update},get run(){return run},get reveal(){return reveal},get scrollToBranch(){return scrollToBranch},get center(){return center},get focusNode(){return focusNode}};})();
+return {get badge(){return badge},get branchOf(){return branchOf},get pickOf(){return pickOf},get tagOf(){return tagOf},get viewText(){return viewText},get mount(){return mount},get layout(){return layout},get update(){return update},get run(){return run},get reveal(){return reveal},get scrollToBranch(){return scrollToBranch},get center(){return center},get focusNode(){return focusNode}};})();
 // src/data/beppyo3.js
 const m15=(()=>{
 // 日臨工 専門・認定制度 別表3（単位付与リスト 2026-12 版）を、名称ごとにまとめたもの。scripts/make_beppyo3.py が作るファイル。手で直さない
@@ -3338,7 +3345,7 @@ const near = (a, b) => Math.abs(days(a.d, b.d)) <= 3 || (a.d <= (b.d2 || b.d) &&
 const twin = (r, list, id) => list.find((q) => q.id !== id && near(q, r) && ((r.s && q.s === r.s) || like(norm(q.n), norm(r.n)) > 0.85)) || null;
 return {get search(){return search},get draft(){return draft},get blank(){return blank},get historyOf(){return historyOf},get twin(){return twin}};})();
 // src/js/ui.js
-const m14=(()=>{const { BRANCHES }=m10;const { CERTS, CERT }=m2;const { EVENTS, AREAS }=m8;const { JACES_BASE, JACES_BASE_LABEL, JACES_ADD }=m6;const { BEPPYO3_RAW, BEPPYO3_VER }=m15;const { VERSION, DATA_DATE, HISTORY }=m11;const { eventPoints, pointsOf, days, agenda, catchUp, canRenew, termOf, varsFor, isOver, willPlan, monthsOf, whenText, nextMonth, timing, endOf, DATE_MIN, DATE_MAX }=m9;const { badge }=m12;const { search, historyOf }=m16;const { esc, cls, dict, num, jd, sd, md, span }=m13;
+const m14=(()=>{const { BRANCHES }=m10;const { CERTS, CERT }=m2;const { EVENTS, AREAS }=m8;const { JACES_BASE, JACES_BASE_LABEL, JACES_ADD }=m6;const { BEPPYO3_RAW, BEPPYO3_VER }=m15;const { VERSION, DATA_DATE, HISTORY }=m11;const { eventPoints, pointsOf, days, agenda, catchUp, canRenew, termOf, varsFor, isOver, willPlan, monthsOf, whenText, nextMonth, timing, endOf, startsIn, startOf, addMonths, parts, ymd, DATE_MIN, DATE_MAX }=m9;const { badge, pickOf }=m12;const { search, historyOf }=m16;const { esc, cls, dict, num, jd, sd, md, span }=m13;
 // 右のパネルの中身（HTMLの文字列を作るだけ。操作は main.js）
 
 
@@ -3372,6 +3379,36 @@ function yearOpts(x, cur, suffix) {
   if (c && !ys.includes(c)) ys.push(c);
   return ys.sort((a, b) => b - a).map((y) => `<option value="${y}"${c === y ? ' selected' : ''}>${y}${suffix}</option>`).join('');
 }
+// 始まりの日の選択肢。合格した年と始まる年が違う資格があるので、「2026年4月から」のように始まる月まで見せる。先の日付は、更新の手続きが先に済むことがあるので半年分まで
+function startOpts(x, c, v) {
+  const list = startsIn(c.ren), cur = v ? startOf(c, v) : '', lim = addMonths(x.today, 6), y0 = Number(x.today.slice(0, 4)) + 1;
+  const all = Array.from({ length: 30 }, (_, i) => list.map(([k]) => `${y0 - i}-${k}`)).flat().filter((d) => d <= lim);
+  if (cur && !all.includes(cur)) all.push(cur);
+  return all.sort().reverse().map((d) => { const [y, m, n] = parts(d), q = list.find(([k]) => k === d.slice(5)); return `<option value="${d}"${d === cur ? ' selected' : ''}>${y}年${m}月${n > 1 ? `${n}日` : ''}から${q && q[1] ? `（${q[1]}）` : ''}</option>`; }).join('');
+}
+// 年・月・日を1つずつ選ぶ欄（年だけでは決まらない日付に使う）。3つそろうまでは、選んだところまでを ui.part に覚えておく。fixed=空にできない欄
+function ymdSel(x, ch, id, v, hi, lo, fixed) {
+  const [y, m, d] = (x.ui.part && x.ui.part[`${ch}-${id}`]) || (v ? parts(v) : []), seq = (n) => Array.from({ length: n }, (_, i) => i + 1);
+  const ys = Array.from({ length: hi - lo + 1 }, (_, i) => hi - i), last = m ? parts(ymd(y || 2000, m, 31))[2] : 31;
+  if (y && !ys.includes(y)) ys.push(y);
+  const sel = (u, list, cur) => `<select data-ch="part" data-to="${ch}" data-id="${id}" aria-label="${u}">${fixed ? '' : `<option value="">${u}</option>`}${list.map((n) => `<option value="${n}"${n === cur ? ' selected' : ''}>${n}${u}</option>`).join('')}</select>`;
+  return `<span class="ymd">${sel('年', ys.sort((a, b) => b - a), y)}${sel('月', seq(12), m)}${sel('日', seq(last), d)}</span>`;
+}
+// 取得・更新の年を選ぶ欄と、有効期限を選ぶ欄。資格の画面と「はじめに」の両方で使う
+function fromCtl(x, c, m, blank) {
+  const r = c.ren, y0 = Number(x.today.slice(0, 4));
+  if (!r.input && !startsIn(r)) return ymdSel(x, 'from', c.id, m.from, y0 + 1, y0 - 28);
+  return `<select data-ch="from" data-id="${c.id}"><option value="">${blank}</option>${r.input ? yearOpts(x, m.from, r.input === 'fy' ? '年度' : '年') : startOpts(x, c, m.from)}</select>`;
+}
+function untilCtl(x, c, m, blank) {
+  const md = c.ren.term.md, y0 = Number(x.today.slice(0, 4));
+  if (!md) return ymdSel(x, 'until', c.id, m.until, y0 + 10, y0 - 2);
+  const all = Array.from({ length: 9 }, (_, i) => `${y0 + 6 - i}-${md}`);
+  if (m.until && !all.includes(m.until)) all.push(m.until);
+  return `<select data-ch="until" data-id="${c.id}"><option value="">${blank}</option>${all.sort().reverse().map((d) => `<option value="${d}"${d === m.until ? ' selected' : ''}>${jd(d)}</option>`).join('')}</select>`;
+}
+// 欄の名前と選ぶ欄を1つにまとめる。選ぶ欄が3つ並ぶときは、読み上げで名前が分かるようにグループにする
+const field = (name, ctl, hint, full) => { const g = ctl.startsWith('<span class="ymd"'), k = g ? 'div' : 'label'; return `<${k} class="fl${full || g ? ' full' : ''}"${g ? ` role="group" aria-label="${esc(name)}"` : ''}><span>${name}</span>${ctl}${hint ? `<small>${esc(hint)}</small>` : ''}</${k}>`; };
 const okText = (ok) => `<span class="sr">${ok === true ? '達成：' : ok === false ? '未達成：' : ''}</span>`;          // 丸印の代わりに読み上げる
 const watched = (x) => CERTS.filter((c) => x.sums[c.id].owned || x.sums[c.id].target);
 
@@ -3419,29 +3456,28 @@ function dueMessage(c, st) {
     default: return null;
   }
 }
-// 認定日の欄の名前（始まる月日が決まっている資格は、その月日も出す）
-const fromLabel = (c, long) => { const t = c.ren.term, day = t.t === 'me' ? `${t.m % 12 + 1}月1日` : '新規9/1・更新4/1'; return c.ren.fl || (t.free ? '合格した日・更新した日' : t.t === 'plus' ? '認定証の認定日' : `認定期間の始まり${long ? `（${day}）` : ''}`); };
-const fromHint = (c) => { const r = c.ren, t = r.term; return t.t === 'me' && !t.free ? `${t.m % 12 + 1}月1日。有効期間は${t.y}年` : c.jaces ? '新規は9月1日、更新は4月1日' : t.t === 'yr' ? `${t.y}年ごとに更新` : r.hint || ''; };
+// 取得・更新の欄の名前と、その下の説明。合格した年と始まる年が違う資格があるので、認定証の始めの日を添える
+const fromLabel = (c, short) => (c.ren.input === 'fy' ? (short ? '認定が始まった年度' : '認定期間が始まった年度') : `${short ? '取得・更新した' : '取得か、最後に更新した'}${c.ren.term.t === 'plus' ? '日' : '年'}`);
+const fromHint = (c) => {
+  const r = c.ren, t = r.term;
+  if (t.t === 'me' && !t.free) return `認定証の始めの日は${/^合格/.test(r.hint) ? `、${r.hint}` : `${t.m % 12 + 1}月1日`}。有効期間は${t.y}年`;
+  return c.jaces ? '認定証の始めの日は、新規が9月1日、更新が4月1日' : t.t === 'yr' ? `${t.y}年ごとに更新` : r.hint || '';
+};
 // 今の認定期間を短く書く
 const nowTerm = (c, r) => (c.ren.input === 'yr' ? `${r.mine.from}年に更新` : c.ren.input === 'fy' ? `${r.mine.from}年度から` : `${sd(r.mine.from)}から`);
 function dueBlock(x, c, s, m) {
   const st = s.st, r = c.ren;
   if (!r) return blk('期限', '<p class="lead">合格した資格に有効期限はありません。更新の手続きも不要です。</p>');
   if (st.s === 'link') { const t = esc(CERT[st.to].name); return blk('期限', `<p class="lead">${r.link ? `「${t}」と同時に更新します。期限と条件はそちらで管理してください。` : `「${t}」を持っているので、この資格の更新は不要です。期限はそちらで管理してください。`}</p><p><button type="button" class="btn" data-act="cert" data-id="${st.to}">${t}を開く</button></p>`); }
-  if (st.need) { const t = esc(CERT[st.need].name); return blk('期限', `<p class="lead">「${t}」と同時に更新します。期限は「${t}」の認定日から計算するので、そちらも「持っている」にして日付を入れてください。</p><p><button type="button" class="btn main" data-act="cert" data-id="${st.need}">${t}を開く</button></p>`, { c: 'due' }); }
-  const byYear = r.input === 'yr' || r.input === 'fy', manual = r.term.t === 'manual';
-  const label = r.input === 'yr' ? '取得か、最後に更新した年' : r.input === 'fy' ? '認定期間が始まった年度' : manual ? '' : fromLabel(c);
-  const from = byYear
-    ? `<select data-ch="from" data-id="${c.id}"><option value="">選んでください</option>${yearOpts(x, m.from, r.input === 'fy' ? '年度' : '年')}</select>`
-    : dateIn('from', m.from, ` data-id="${c.id}"`);
+  if (st.need) { const t = esc(CERT[st.need].name); return blk('期限', `<p class="lead">「${t}」と同時に更新します。期限は「${t}」から計算するので、そちらも「持っている」にして、${pickOf(CERT[st.need])}を選んでください。</p><p><button type="button" class="btn main" data-act="cert" data-id="${st.need}">${t}を開く</button></p>`, { c: 'due' }); }
+  const manual = r.term.t === 'manual';
   const cnt = `<span class="step"><button type="button" data-act="ren-" data-id="${c.id}" aria-label="更新した回数を減らす">−</button><output>${m.renewals || 0}回</output><button type="button" data-act="ren+" data-id="${c.id}" aria-label="更新した回数を増やす">＋</button></span>`;
-  const until = dateIn('until', m.until, ` data-id="${c.id}"`);
-  const fields = `<div class="fields" data-key="fields-${c.id}">${manual ? '' : `<label class="fl"><span>${label}</span>${from}<small>${esc(fromHint(c))}</small></label>`}<div class="fl"><span>更新した回数</span>${cnt}</div>${manual ? `<label class="fl"><span>有効期限</span>${until}${r.hint ? `<small>${esc(r.hint)}</small>` : ''}</label>` : ''}</div>`;
+  const fields = `<div class="fields" data-key="fields-${c.id}">${manual ? field('有効期限', untilCtl(x, c, m, '選んでください'), r.hint) : field(fromLabel(c), fromCtl(x, c, m, '選んでください'), fromHint(c))}<div class="fl"><span>更新した回数</span>${cnt}</div></div>`;
   const vs = st.term ? varsFor(r, st.term.from) : [];                                              // 始まりの日が決まって、選ぶ余地があるときだけ区分をたずねる
   const vars = vs.length > 1 ? `<fieldset class="vars"><legend>あてはまる更新の区分</legend>${vs.map((v) => `<label><input type="radio" name="var-${c.id}" data-ch="var" data-id="${c.id}" value="${v.id}"${m.var === v.id ? ' checked' : ''}><span>${esc(v.l)}</span></label>`).join('')}</fieldset>` : '';
-  if (st.s === 'nodate') return blk('期限', `<p class="${st.ask ? 'msg soon' : 'lead'}">${st.ask ? esc(r.ask.l) : manual ? '有効期限を入れると、残り日数を表示します。' : '認定証を見て日付を入れると、期限と受付期間を計算します。'}</p>${fields}${vars}`, { c: 'due' });
-  const up = st.s === 'expired' ? catchUp(c, m, x.today) : null;
-  const msg = up && up.n > 1 ? ['expired', `この日付だと、${st.term.until ? '有効期限' : '更新の締切'}は${jd(st.term.until || st.close)}です。その後も更新を続けている人は、今の認定期間（${nowTerm(c, up)}）に進めてください。延長や猶予を受けたことがある人は、いまの認定証の日付を入れてください。`] : dueMessage(c, st);
+  if (st.s === 'nodate') return blk('期限', `<p class="${st.ask ? 'msg soon' : 'lead'}">${st.ask ? esc(r.ask.l) : `認定証を見て、${pickOf(c)}を選ぶと、${manual ? '残り日数を表示します' : '期限と受付期間を計算します'}。`}</p>${fields}${vars}`, { c: 'due' });
+  const up = st.s === 'expired' ? catchUp(c, m, x.today) : null, unit = r.term.t === 'plus' ? '日付' : r.input === 'fy' ? '年度' : '年';
+  const msg = up && up.n > 1 ? ['expired', `この${unit}だと、${st.term.until ? '有効期限' : '更新の締切'}は${jd(st.term.until || st.close)}です。その後も更新を続けている人は、今の認定期間（${nowTerm(c, up)}）に進めてください。延長や猶予を受けたことがある人は、いまの認定証の${unit}を選んでください。`] : dueMessage(c, st);
   const w = st.win, main = st.term.until || st.close;
   const asked = st.term.asked ? `<p class="msg note">入れた日付（${sd(st.term.asked)}）は認定期間の始まりとずれているので、${jd(st.term.from)}からとして計算しています。認定証の期限と違うときは「期限を手直しする」で直してください。</p>` : '';
   const last = st.close || st.term.until, early = w && w.count.to && last && days(w.count.to, last) > 40 && !['expired', 'closed'].includes(st.s);   // 点を数える期間が、申請の締切よりずっと前に終わる資格
@@ -3457,7 +3493,7 @@ function dueBlock(x, c, s, m) {
   ].filter(Boolean);
   return blk('期限', `${big}${odd}${msg ? `<p class="msg ${msg[0]}">${esc(msg[1])}</p>` : ''}${up && up.n > 1 ? '' : notes}${up && up.n > 1 ? `<p><button type="button" class="btn main" data-act="catchup" data-id="${c.id}">今の認定期間に進める</button></p>` : ''}${asked}${up && up.n > 1 ? '' : `${timeline(st, x.today)}<dl class="kv">${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`}${r.how && (st.close || st.open) && !(up && up.n > 1) ? `<p class="how">${esc(r.how)}</p>` : ''}
     ${fields}${vars}
-    <div class="acts">${canRenew(st) ? `<button type="button" class="btn main" data-act="renewed" data-id="${c.id}">更新した</button>` : ''}${manual || r.input === 'yr' ? '' : `<details class="mini" data-key="until-${c.id}"><summary>期限を手直しする</summary><label class="fl"><span>有効期限（認定証の日付）</span>${until}</label>${m.until ? `<button type="button" class="btn sub" data-act="until0" data-id="${c.id}">計算した期限に戻す</button>` : ''}</details>`}</div>${r.after ? `<p class="how">${esc(r.after)}</p>` : ''}`, { c: 'due' });
+    <div class="acts">${canRenew(st) ? `<button type="button" class="btn main" data-act="renewed" data-id="${c.id}">更新した</button>` : ''}${manual || r.input === 'yr' ? '' : `<details class="mini" data-key="until-${c.id}"><summary>期限を手直しする</summary>${field('有効期限（認定証の日付）', ymdSel(x, 'until', c.id, st.term.until, Number(st.term.until.slice(0, 4)) + 3, Number(st.term.until.slice(0, 4)) - 3, true))}${m.until ? `<button type="button" class="btn sub" data-act="until0" data-id="${c.id}">計算した期限に戻す</button>` : ''}</details>`}</div>${r.after ? `<p class="how">${esc(r.after)}</p>` : ''}`, { c: 'due' });
 }
 
 // ───── 条件を1つずつ
@@ -3482,7 +3518,7 @@ function condList(x, c, s, m) {
   const dis = m ? '' : ' disabled';
   const li = s.conds.map((j, i) => condRow(x, c, j, s.planned[i], dis)).join('');
   const hasPt = !!s.pt;
-  const bonus = (s.bonus || []).map((b) => `<li>${esc(CERT[b.id].name)}${b.wait ? `<span>${b.ask ? '更新の区分を選ぶ' : '認定日を入れる'}と＋${b.wait}${U(c)}</span>` : `<b>＋${b.v}${U(c)}</b>`}</li>`).join('');
+  const bonus = (s.bonus || []).map((b) => `<li>${esc(CERT[b.id].name)}${b.wait ? `<span>${b.ask ? '更新の区分を選ぶ' : `${pickOf(CERT[b.id])}を選ぶ`}と＋${b.wait}${U(c)}</span>` : `<b>＋${b.v}${U(c)}</b>`}</li>`).join('');
   const add = hasPt && m ? `<div class="plus">${bonus ? `<p>ほかの資格で付く${U(c)}</p><ul>${bonus}</ul>` : ''}<label class="nu"><span>論文など、記録に入らない${U(c)}</span><span class="nv"><input type="number" inputmode="decimal" min="-999" max="9999" data-ch="extra" data-id="${c.id}" value="${m.extra || ''}" placeholder="0">${U(c)}</span></label></div>` : '';
   return `<ul class="conds">${li}</ul>${add}`;
 }
@@ -3491,7 +3527,7 @@ function condBlock(x, c, s, m) {
   if (s.st.ask) return blk('更新に必要な条件', '<p class="lead">更新の区分を選ぶと、条件を表示します。</p>');
   if (!s.conds.length) return blk('更新に必要な条件', '<p class="lead">今回の更新に、点や回数の条件はありません。受付の期間に手続きをしてください。</p>');
   const done = s.conds.filter((j) => j.ok).length, all = s.conds.filter((j) => j.ok !== null).length;
-  return blk('更新に必要な条件', `${s.label ? `<p class="lead">${esc(s.label)}</p>` : ''}${s.dated ? '' : '<p class="lead">日付を入れると、記録した学会から点を計算します。</p>'}${condList(x, c, s, m)}`, { r: `${done}／${all}` });
+  return blk('更新に必要な条件', `${s.label ? `<p class="lead">${esc(s.label)}</p>` : ''}${s.dated ? '' : `<p class="lead">${pickOf(c)}を選ぶと、記録した学会から点を計算します。</p>`}${condList(x, c, s, m)}`, { r: `${done}／${all}` });
 }
 function getBlock(x, c, s, top) {
   const lv = s.lv, g = s.gate, e = c.exp;
@@ -3571,11 +3607,11 @@ function agendaPanel(x) {
   const list = agenda(x.state, x.today);
   const free = CERTS.filter((c) => x.sums[c.id].owned && ['forever', 'link'].includes(x.sums[c.id].st.s));
   const tg = CERTS.filter((c) => x.sums[c.id].target);
-  if (!list.length && !free.length && !tg.length) return page('期限', `<div class="empty">${ic('hourglass')}<p>持っている資格と認定日を入れると、更新の期限が近い順に並びます。</p><button type="button" class="btn main" data-act="open" data-view="start">持っている資格を入れる</button></div>`);
+  if (!list.length && !free.length && !tg.length) return page('期限', `<div class="empty">${ic('hourglass')}<p>持っている資格と、取得か更新の年を選ぶと、更新の期限が近い順に並びます。</p><button type="button" class="btn main" data-act="open" data-view="start">持っている資格を入れる</button></div>`);
   const row = (s) => {
     const c = s.cert, st = s.st, n = st.s === 'nodate';
     const lack = s.conds.filter((j) => j.ok === false).length, sure = s.conds.some((j) => j.ok !== null);
-    return `<li><button type="button" class="ag ${st.s}" data-act="cert" data-id="${c.id}" style="${ink(c)}">${badge(c, { cls: 'sm' })}<span class="an"><b>${esc(c.name)}</b><span>${n ? (st.need ? `${esc(CERT[st.need].name)}も登録してください` : st.ask ? '更新の区分を選んでください' : c.ren.term.t === 'manual' ? '有効期限を入れてください' : '認定日を入れてください') : st.close && st.s !== 'closed' && st.s !== 'expired' ? `受付 ${st.open ? sd(st.open) : ''}〜${sd(st.close)}` : st.term.until ? `有効期限 ${sd(st.term.until)}` : `締切 ${sd(st.close)}`}</span>${s.pt && s.dated ? `<span class="mb">${bar(s.pt.pct, s.ptPlan.pct)}<em>${num(s.pt.val)}／${num(s.pt.need)}${U(c)}</em></span>` : ''}${!n ? `<span class="lk ${lack || (!sure && s.conds.length) ? '' : 'ok'}">${lack ? `そろっていない条件 ${lack}` : sure ? '条件はそろっている' : s.conds.length ? '更新の条件は要確認' : '点や回数の条件なし'}</span>` : ''}</span><span class="ad">${n ? '' : st.s === 'expired' ? '<b>期限切れ</b>' : st.s === 'closed' ? '<b>受付終了</b>' : `<small>あと</small><b>${st.days}</b><small>日</small>`}</span></button></li>`;
+    return `<li><button type="button" class="ag ${st.s}" data-act="cert" data-id="${c.id}" style="${ink(c)}">${badge(c, { cls: 'sm' })}<span class="an"><b>${esc(c.name)}</b><span>${n ? (st.need ? `${esc(CERT[st.need].name)}も登録してください` : st.ask ? '更新の区分を選んでください' : `${pickOf(c)}を選んでください`) : st.close && st.s !== 'closed' && st.s !== 'expired' ? `受付 ${st.open ? sd(st.open) : ''}〜${sd(st.close)}` : st.term.until ? `有効期限 ${sd(st.term.until)}` : `締切 ${sd(st.close)}`}</span>${s.pt && s.dated ? `<span class="mb">${bar(s.pt.pct, s.ptPlan.pct)}<em>${num(s.pt.val)}／${num(s.pt.need)}${U(c)}</em></span>` : ''}${!n ? `<span class="lk ${lack || (!sure && s.conds.length) ? '' : 'ok'}">${lack ? `そろっていない条件 ${lack}` : sure ? '条件はそろっている' : s.conds.length ? '更新の条件は要確認' : '点や回数の条件なし'}</span>` : ''}</span><span class="ad">${n ? '' : st.s === 'expired' ? '<b>期限切れ</b>' : st.s === 'closed' ? '<b>受付終了</b>' : `<small>あと</small><b>${st.days}</b><small>日</small>`}</span></button></li>`;
   };
   return page('期限', `${list.length ? `<ul class="ags">${list.map(row).join('')}</ul>` : ''}
     ${tg.length ? blk('目標の資格', `<ul class="ags">${tg.map((c) => { const s = x.sums[c.id]; return `<li><button type="button" class="ag" data-act="cert" data-id="${c.id}" style="${ink(c)}">${badge(c, { cls: 'sm' })}<span class="an"><b>${esc(c.name)}</b><span>${s.conds.filter((j) => j.ok).length}／${s.conds.filter((j) => j.ok !== null).length}の条件がそろった</span><span class="mb">${bar(s.pct, 0)}</span></span><span class="ad"><b>${Math.round(s.pct * 100)}</b><small>%</small></span></button></li>`; }).join('')}</ul>`) : ''}
@@ -3679,11 +3715,9 @@ function startPanel(x) {
     const m = x.state.mine[c.id], on = !!(m && m.state === 'have'), r = c.ren;
     const st = x.sums[c.id].st;
     let f = '';
-    if (on && st.need) f = `<p class="dl1">「${esc(CERT[st.need].name)}」と同時に更新します<small>そちらも選んで、認定日を入れてください</small></p>`;
+    if (on && st.need) f = `<p class="dl1">「${esc(CERT[st.need].name)}」と同時に更新します<small>そちらにもチェックを付けて、${pickOf(CERT[st.need])}を選んでください</small></p>`;
     else if (on && r && st.s !== 'link') {
-      if (r.term.t === 'manual') f = `<label><span>有効期限</span>${dateIn('until', m.until, ` data-id="${c.id}"`)}</label>`;
-      else if (r.input) f = `<label><span>${r.input === 'yr' ? '取得・更新した年' : '認定が始まった年度'}</span><select data-ch="from" data-id="${c.id}"><option value="">年</option>${yearOpts(x, m.from, '')}</select></label>`;
-      else f = `<label><span>${fromLabel(c, true)}</span>${dateIn('from', m.from, ` data-id="${c.id}"`)}</label>`;
+      f = r.term.t === 'manual' ? field('有効期限', untilCtl(x, c, m, '選んでください')) : field(fromLabel(c, true), fromCtl(x, c, m, '選んでください'));
       const d = st.s !== 'nodate' && st.term && (st.term.until || st.close), late = st.s === 'expired', up = late ? catchUp(c, m, x.today) : null;
       if (st.ask) f += `<p class="dl1">更新の区分を選ぶと、期限が出ます</p><button type="button" class="btn" data-act="cert" data-id="${c.id}">区分を選ぶ</button>`;
       if (d) f += `<p class="dl1${late ? ' bad' : ''}">${st.term.until ? '期限' : '更新の締切'}は${jd(d)}${late ? '（過ぎています）' : ''}${st.term.asked ? `<small>${jd(st.term.from)}からとして計算</small>` : ''}</p>${up ? `<button type="button" class="btn" data-act="catchup" data-id="${c.id}">その後も更新している（${nowTerm(c, up)}）</button>` : ''}`;
@@ -3694,7 +3728,7 @@ function startPanel(x) {
   return `<article class="page start" data-key="start"><header class="phead"><h2 tabindex="-1">はじめに</h2><p>持っている資格を入れると、更新の期限と必要な点が分かります。</p></header>
     ${homeMsg(x)}
     ${blk('臨床工学技士の免許', `<p class="lead">取った年月から経験年数（Lv.）を出し、受けられる資格を見分けます。</p><div class="fields lic"><label class="fl"><span>年</span><select data-ch="ly"><option value="">年</option>${ys.map((y) => `<option value="${y}"${String(y) === ly ? ' selected' : ''}>${y}年</option>`).join('')}</select></label><label class="fl"><span>月</span><select data-ch="lm"><option value="">月</option>${Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0')).map((m) => `<option value="${m}"${m === lm ? ' selected' : ''}>${Number(m)}月</option>`).join('')}</select></label></div>`)}
-    ${blk('持っている資格', `<p class="lead">ツリーで選んでも同じように入れられます。日付は認定証を見て入れてください。</p>${BRANCHES.map((b) => `<h4 style="--liq:${b.liq}">${esc(b.name)}</h4><ul class="picks">${CERTS.filter((c) => c.branch === b.id).sort((a, d) => a.tier - d.tier || a.col - d.col).map(row).join('')}</ul>`).join('')}`, { r: n ? `${n}個` : '' })}
+    ${blk('持っている資格', `<p class="lead">ツリーで選んでも同じように入れられます。取得か、最後に更新した年は、認定証を見て選んでください。</p>${BRANCHES.map((b) => `<h4 style="--liq:${b.liq}">${esc(b.name)}</h4><ul class="picks">${CERTS.filter((c) => c.branch === b.id).sort((a, d) => a.tier - d.tier || a.col - d.col).map(row).join('')}</ul>`).join('')}`, { r: n ? `${n}個` : '' })}
     ${blk('参加しやすい地域', `<p class="lead">学会・セミナーの一覧を、選んだ地域と全国のものに絞ります。あとから変えられます。</p><div class="pick1">${areaSel(x)}</div>`)}
     <div class="acts stick"><button type="button" class="btn main" data-act="close">ツリーを見る</button></div>
     <p class="how">入力した内容は、このブラウザの中だけに保存します。外部には送りません。</p></article>`;
@@ -3744,7 +3778,7 @@ const m0=(()=>{const store=m1;const { CERTS, CERT, LINKS }=m2;const { BRANCHES }
 
 
 const $ = (s) => document.querySelector(s);
-const ui = { view: null, id: null, q: {}, find: '', form: null, import: null, wipe: false, legend: false, hover: null, broken: false, dropped: 0, lic: null };
+const ui = { view: null, id: null, q: {}, find: '', form: null, import: null, wipe: false, legend: false, hover: null, broken: false, dropped: 0, lic: null, part: {} };
 let today = today0(), sums = {}, trail = [], undo = null, toastT = 0;
 const wide = () => window.innerWidth >= 760;
 
@@ -3872,7 +3906,7 @@ function toast(msg, rev) {
 function hideToast() { undo = null; clearTimeout(toastT); $('#toast').classList.remove('on'); }
 const fade = () => { const t = $('#toast'); if (t.contains(document.activeElement) || t.matches(':hover')) toastT = setTimeout(fade, 2000); else hideToast(); };       // ボタンを選んでいるあいだと、指しているあいだは消さない
 // 今の内容を控えて、「元に戻す」ための関数を返す
-const keep = () => { const j = store.snapshot(); return () => { store.restore(j); ui.lic = null; ui.form = null; commit(); }; };
+const keep = () => { const j = store.snapshot(); return () => { store.restore(j); ui.lic = null; ui.part = {}; ui.form = null; commit(); }; };
 
 // ───── 操作
 const S = () => store.state;
@@ -3881,7 +3915,7 @@ const drop = (list, id) => { const i = list.findIndex((r) => r.id === id); retur
 function setState(id, v) {
   const m = S().mine[id], rev = keep(), used = m && (m.from || m.until || m.extra || m.renewals || (m.past || []).length || Object.keys(m.chk).length || Object.keys(m.num).length);
   if ((m ? m.state : 'none') === v) return;
-  if (v === 'none') delete S().mine[id];
+  if (v === 'none') { delete S().mine[id]; delete ui.part[`from-${id}`]; delete ui.part[`until-${id}`]; }
   else S().mine[id] = { state: v, from: (m && m.from) || '', renewals: (m && m.renewals) || 0, chk: {}, num: {}, extra: 0, ...(m && m.until ? { until: m.until } : {}), ...(m && m.past ? { past: m.past } : {}) };
   S().ui.seen = true;
   commit();
@@ -3914,7 +3948,7 @@ const act = {
     if (!E.canRenew(sums[id].st)) return;
     S().mine[id] = E.renewed(CERT[id], S().mine[id]); commit(); T.run(id);
     const st = sums[id].st, d = st.term && (st.term.until || st.close);
-    toast(d ? `更新を記録しました。次の期限は${jd(d)}です。` : '更新を記録しました。新しい有効期限を入れてください。', rev); $('#pbody').scrollTop = 0;
+    toast(d ? `更新を記録しました。次の期限は${jd(d)}です。` : '更新を記録しました。新しい有効期限を選んでください。', rev); $('#pbody').scrollTop = 0;
   },
   catchup: (b) => {
     const id = b.dataset.id, rev = keep(), m = S().mine[id], r = E.catchUp(CERT[id], m, today);
@@ -3966,10 +4000,10 @@ const act = {
   // 読み取れなかった内容の控え
   badout: () => saveFile(store.bad(), `資格スキルツリー_読み取れなかった控え_${today}.json`, '控えを書き出しました。'),
   baddel: () => { const old = store.bad(), was = [ui.broken, ui.dropped]; store.setBad(''); ui.broken = false; ui.dropped = 0; draw(); toast('控えを消しました。', () => { store.setBad(old); [ui.broken, ui.dropped] = was; draw(); }); },
-  imyes: () => { const rev = keep(); store.replace(ui.import.data); ui.import = null; ui.lic = null; commit(); toast('読み込みました。', rev); },
+  imyes: () => { const rev = keep(); store.replace(ui.import.data); ui.import = null; ui.lic = null; ui.part = {}; commit(); toast('読み込みました。', rev); },
   imno: () => { ui.import = null; draw(); },
   wipe: () => { ui.wipe = true; draw(); }, wipeno: () => { ui.wipe = false; draw(); },
-  wipeyes: () => { const rev = keep(), old = store.bad(); store.replace({ ...store.empty(), ui: { seen: true } }); store.setBad(''); Object.assign(ui, { wipe: false, q: {}, lic: null, broken: false, dropped: 0 }); commit(); toast('すべて消しました。', () => { store.setBad(old); rev(); }); },
+  wipeyes: () => { const rev = keep(), old = store.bad(); store.replace({ ...store.empty(), ui: { seen: true } }); store.setBad(''); Object.assign(ui, { wipe: false, q: {}, lic: null, part: {}, broken: false, dropped: 0 }); commit(); toast('すべて消しました。', () => { store.setBad(old); rev(); }); },
   copy: (b) => {
     const s = sums[b.dataset.id], c = CERT[b.dataset.id], u = c.unit || '点';
     const t = [`${c.name}　${sd(s.from)}〜${s.to ? sd(s.to) : ''}`, ...s.tally.rows.map((r) => [span(r.rec.d, r.rec.d2), cell(r.rec.n), Object.keys(V.ROLE).filter((k) => r.rec.roles[k]).map((k) => V.ROLE[k]).join('・'), `${num(r.v)}${u}`].join('\t')), `合計\t${num(s.tally.sum)}${u}`].join('\n');
@@ -3996,7 +4030,17 @@ async function copyText(t) {
 const toNum = (v, lo, hi) => { const n = Number(v); return v === '' || !Number.isFinite(n) ? null : Math.max(lo, Math.min(hi, n)); };
 const change = {
   from: (e, d) => { const v = e.value, m = mineOf(d.id); if (v && !E.okDate(v) && !E.isYear(v)) return; m.from = v; commit({ still: true }); },
-  until: (e, d) => { const v = e.value, m = mineOf(d.id); if (v && !E.okDate(v)) return; if (v) m.until = v; else delete m.until; commit({ still: true }); },
+  until: (e, d) => {                                             // 計算した期限と同じ日に戻したときは、手直しとして残さない
+    const v = e.value, m = mineOf(d.id), t = E.termOf(CERT[d.id], { ...m, until: null }); if (v && !E.okDate(v)) return;
+    if (v && !(t && t.until === v)) m.until = v; else delete m.until;
+    commit({ still: true });
+  },
+  part: (e, d) => {                                              // 年・月・日がそろったら1つの日付にする。その月にない日は、月の終わりの日にする
+    const v = [...e.parentNode.children].map((s) => Number(s.value)), key = `${d.to}-${d.id}`, m = mineOf(d.id);
+    if (v.every(Boolean)) { delete ui.part[key]; change[d.to]({ value: E.ymd(...v) }, d); return; }
+    ui.part[key] = v; if (d.to === 'until') delete m.until; else m.from = '';
+    commit({ still: true });
+  },
   var: (e, d) => { mineOf(d.id).var = e.value; commit(); },
   chk: (e, d) => { const m = mineOf(d.id); if (e.checked) m.chk[d.k] = true; else delete m.chk[d.k]; commit(); },
   num: (e, d) => { const m = mineOf(d.id), n = toNum(e.value, 0, 99999); if (n === null) delete m.num[d.k]; else m.num[d.k] = n; commit(); },
@@ -4055,7 +4099,7 @@ document.addEventListener('focusin', (e) => { const r = e.target.closest && e.ta
 document.addEventListener('visibilitychange', () => { if (!document.hidden && today0() !== today) draw(); });
 window.addEventListener('hashchange', () => draw());
 // 同じツールを別のタブで開いて直したとき、古い内容で上書きしないように取り込む
-window.addEventListener('storage', (e) => { if (e.key !== store.KEY || !e.newValue || !store.sync(e.newValue)) return; hideToast(); ui.lic = null; draw({ still: true }); });
+window.addEventListener('storage', (e) => { if (e.key !== store.KEY || !e.newValue || !store.sync(e.newValue)) return; hideToast(); ui.lic = null; ui.part = {}; draw({ still: true }); });
 
 // ───── 始まり
 const info = store.load();
