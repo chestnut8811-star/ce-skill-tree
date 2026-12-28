@@ -38,8 +38,8 @@ h1,h2,h3,h4,p,ul,dl,dd,figure{margin:0;padding:0}
 ul{list-style:none}
 .ic{display:inline-block;width:24px;height:24px;background-position:center;background-size:contain;background-repeat:no-repeat;flex:none}
 
-/* ───── 上の帯 */
-#top{flex:none;height:var(--top);display:flex;align-items:center;gap:10px;padding:0 14px 0 18px;color:#EAF4F1;background:linear-gradient(#1A4946,#123633);border-bottom:1px solid var(--brass);position:relative;z-index:5}
+/* ───── 上の帯。sticky は、iPhone のホーム画面から開いたとき（iOS 27）に、帯の文字がぼけるのを防ぐため */
+#top{flex:none;height:var(--top);display:flex;align-items:center;gap:10px;padding:0 14px 0 18px;color:#EAF4F1;background:linear-gradient(#1A4946,#123633);border-bottom:1px solid var(--brass);position:sticky;top:0;z-index:5}
 #top h1{font-family:var(--mj);font-size:19px;line-height:1.1;letter-spacing:.02em;white-space:nowrap;margin-right:8px;font-weight:700}
 #top h1 span{display:block;font-size:11.5px;color:var(--brass-l);letter-spacing:.08em;margin-top:3px}
 .hud{display:flex;align-items:center;gap:6px;height:40px;padding:0 11px;border:1px solid rgba(200,164,92,.5);border-radius:6px;background:rgba(8,34,32,.45);color:inherit;white-space:nowrap}
@@ -241,6 +241,8 @@ main{flex:1;min-height:0;display:flex;position:relative;overflow:hidden}
 .fl>span{color:var(--sub)}
 .fl small{color:var(--sub);font-size:12px;line-height:1.45}
 input[type=date],input[type=text],input[type=search],input[type=number],select{height:38px;border:1px solid #86A6A0;border-radius:5px;background:#fff;padding:0 9px;font-size:14px;width:100%;min-width:0}
+/* iPhone の日付欄は、もとの見た目のままだと欄の幅に縮まず、隣と重なる */
+input[type=date]{-webkit-appearance:none;appearance:none}
 input:disabled{background:#EDF3F2;color:#7D9290}
 input:out-of-range{border-color:var(--bad);background:#FCE6DF}
 .step{display:flex!important;align-items:center;height:38px;border:1px solid #86A6A0;border-radius:5px;background:#fff;overflow:hidden;max-width:170px}
@@ -2795,9 +2797,10 @@ return {get BRANCHES(){return BRANCHES},get TIERS(){return TIERS}};})();
 // src/data/version.js
 const m12=(()=>{
 // 版の番号はここだけで管理する。画面・配布ファイル名・お知らせはここから作る
-const VERSION = 'ver00.09';
+const VERSION = 'ver00.10';
 const DATA_DATE = '2026-12-24';   // 資格の条件と行事を公式資料で確かめた日
 const HISTORY = [
+  { v: 'ver00.10', d: '2026-12-28', t: 'iPhone での表示を2か所直した（「記録を入れる」の開催日と最終日の欄が重なる、ホーム画面のアイコンから開くと上の帯の文字がぼける）。注意書きの「AIが作った下書き」を「AIが公式資料から作成」に言いかえた。監修を受けていないことは変わらない。入力した記録はそのまま使える。資格の条件・点数・学会の内容は変わっていない。' },
   { v: 'ver00.09', d: '2026-12-26', t: '名前を「臨床工学 資格スキルツリー」から「ライセンス（資格管理）」に変え、アイコンを資格証カードと認定印の絵にした。期限までの残りは、1年以上あるとき「1年95日」のように年と日で出す。入力した記録はそのまま使える。資格の条件・点数・学会の内容は変わっていない。' },
   { v: 'ver00.08', d: '2026-12-26', t: '「リンク」の画面を足した。持っている資格と目標の資格ごとに、認定している学会・団体と、点が付く学会の公式サイトを開ける。資格の条件・点数・学会の内容と、Lv. の決め方は変わっていない。' },
   { v: 'ver00.07', d: '2026-12-26', t: 'Lv. の決め方を、経験年数だけから「持っている資格の難しさ＋経験年数」に変えた。難しい資格ほど大きく上がる。「Lv.」を押すと内訳が出る。それぞれの資格の画面に、難しさ（★1〜★5）とその理由（必要な年数、試験と公表の合格率、症例や点、前提の資格）を足した。入力した記録はそのまま使える。資格の条件・点数・学会の内容は変わっていない。' },
@@ -4108,7 +4111,7 @@ function dataPanel(x) {
       ${x.app ? '<p class="how">書き出すときは、出てきた画面で「“ファイル”に保存」を選んでください。</p>' : ''}
       ${im ? (im.err ? `<p class="msg expired" role="alert">${esc(im.err)}</p>` : `<div class="ask"><p>「${esc(im.name)}」には${n(im.data)}が入っています。今の内容と置きかえますか。${im.dropped ? `読み取れなかったところが${im.dropped}か所あります。` : ''}</p><p class="two"><button type="button" class="btn main" data-act="imyes">置きかえる</button><button type="button" class="btn sub" data-act="imno">やめる</button></p></div>`) : ''}`)}
     ${blk('入力内容を消す', x.ui.wipe ? `<div class="ask"><p>資格・記録・予定${x.bad ? '・読み取れなかった内容の控え' : ''}をすべて消します。</p><p class="two"><button type="button" class="btn bad" data-act="wipeyes">すべて消す</button><button type="button" class="btn sub" data-act="wipeno">やめる</button></p></div>` : '<p><button type="button" class="btn sub" data-act="wipe">すべて消す</button></p>')}
-    ${blk('このツールについて', `<p>AIが公式資料をもとに作った下書きで、専門家の監修は受けていません。申請の前に、必ず各団体の最新の要項を確認してください。</p>
+    ${blk('このツールについて', `<p>AIが公式資料をもとに作成したもので、専門家の監修は受けていません。申請の前に、必ず各団体の最新の要項を確認してください。</p>
       <dl class="kv"><div><dt>版</dt><dd>${VERSION}</dd></div><div><dt>内容の確認日</dt><dd>${jd(DATA_DATE)}（あとから足した資格の確認日は、その資格の画面に出ます）</dd></div><div><dt>収録</dt><dd>${CERTS.length}資格、学会・セミナー${EVENTS.length}件（ほかに、別表3 ${BEPPYO3_VER}版だけにある行事${ONLY3}件）</dd></div></dl>
       <p class="how">経験年数は、免許を取ってからの年数です。学会の会員歴や施設での経験とは別なので、条件は自分で確かめてください。Lv. と資格の難しさは、このツールが決めた目安で、団体が決めたものではありません。認定臨床実習指導者は、ツリーに入れていません。</p>`)}
     ${fold('hist', '更新履歴', `<ul class="plain">${HISTORY.map((h) => `<li><b>${h.v}</b>　${sd(h.d)}<br>${esc(h.t)}</li>`).join('')}</ul>`)}
@@ -4197,7 +4200,7 @@ function drawPanel() {
 // 注意書きは、パネルを開いていても見える一番下に置く
 function drawFoot() {
   $('#foot').classList.toggle('bad', !store.canSave);
-  render($('#foot'), store.canSave ? `<p><span class="full">AIが作った下書きで、監修は受けていません。申請の前に、必ず公式の要項を確認してください。</span><span class="abbr">AI下書き・監修なし。申請前に公式の要項を確認</span></p><p>${fixedDay() ? `<span class="fix"><span class="full">今日を${sd(today)}として表示中</span><span class="abbr">日付を固定中</span></span>　` : ''}${VERSION}<span class="full">（${sd(DATA_DATE)}時点の情報）</span></p>` : '<p>このブラウザには保存できていません。閉じる前に「データ」から書き出してください。</p>');
+  render($('#foot'), store.canSave ? `<p><span class="full">AIが公式資料から作成し、監修は受けていません。申請の前に、必ず公式の要項を確認してください。</span><span class="abbr">AI作成・監修前。申請前に公式の要項を確認</span></p><p>${fixedDay() ? `<span class="fix"><span class="full">今日を${sd(today)}として表示中</span><span class="abbr">日付を固定中</span></span>　` : ''}${VERSION}<span class="full">（${sd(DATA_DATE)}時点の情報）</span></p>` : '<p>このブラウザには保存できていません。閉じる前に「データ」から書き出してください。</p>');
 }
 function draw(o = {}) {
   today = today0();
